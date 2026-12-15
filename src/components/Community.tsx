@@ -155,8 +155,8 @@ export function Footer() {
     <footer id="contact" className="bg-plum text-blush">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 py-20 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)] lg:gap-10 lg:px-12">
         <div>
-          <div className="inline-block rounded-2xl bg-white px-4 py-3">
-            <img src={LOGO} alt="Hijab Collections" className="h-12 w-auto object-contain" />
+          <div className="inline-block rounded-2xl bg-white px-6 py-4 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.4)]">
+            <img src={LOGO} alt="Hijab Collections" className="h-24 w-auto object-contain sm:h-28" />
           </div>
           <p className="mt-6 max-w-xs font-display text-2xl italic leading-snug text-white">
             Modest clothing &amp; Islamic essentials for every home.

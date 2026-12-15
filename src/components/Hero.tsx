@@ -132,7 +132,7 @@ export function Hero() {
       onKeyDown={onKeyDown}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      className="relative isolate flex min-h-[calc(100svh-7.5rem)] items-center overflow-hidden bg-plum lg:min-h-[calc(100svh-8.5rem)]"
+      className="relative isolate flex min-h-[calc(100svh-8rem)] items-center overflow-hidden bg-plum lg:min-h-[calc(100svh-9.5rem)]"
     >
       {/* Parallax slider layer */}
       <div ref={mediaRef} className="absolute inset-x-0 -top-[5%] -bottom-[20%] -z-20 will-change-transform">

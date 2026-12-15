@@ -48,12 +48,12 @@ export function Header() {
       <header
         className={`sticky top-0 z-50 transition-all duration-500 ease-luxe ${
           scrolled
-            ? "bg-white/80 shadow-[0_10px_40px_-28px_rgba(56,3,44,0.45)] backdrop-blur-xl"
+            ? "bg-white/95 shadow-[0_10px_40px_-28px_rgba(56,3,44,0.45)] backdrop-blur-xl"
             : "bg-white"
         }`}
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <div className="mx-auto flex h-18 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8 lg:h-22">
+        <div className="mx-auto flex h-24 max-w-[1400px] items-center justify-between gap-4 px-4 sm:h-26 sm:px-8 lg:h-30">
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileOpen(true)}
@@ -64,13 +64,13 @@ export function Header() {
           </button>
 
           {/* Logo */}
-          <a href="#top" className="flex shrink-0 items-center" aria-label="Hijab Collections home">
-            <img src={LOGO} alt="Hijab Collections" className="h-11 w-auto object-contain sm:h-12 lg:h-14" />
+          <a href="#top" className="flex shrink-0 items-center py-1" aria-label="Hijab Collections home">
+            <img src={LOGO} alt="Hijab Collections" className="h-20 w-auto object-contain sm:h-22 lg:h-26" />
           </a>
 
           {/* Desktop nav */}
           <nav className="hidden lg:block" aria-label="Main">
-            <ul className="flex items-center gap-7 xl:gap-9">
+            <ul className="flex items-center gap-4 xl:gap-7 2xl:gap-9">
               {NAV.map((item) => (
                 <DesktopNavItem
                   key={item.label}
@@ -137,8 +137,8 @@ export function Header() {
         className={`fixed inset-y-0 left-0 z-[70] flex w-[88%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-500 ease-luxe lg:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
         aria-label="Mobile navigation"
       >
-        <div className="flex items-center justify-between border-b border-plum/10 px-6 py-5">
-          <img src={LOGO} alt="Hijab Collections" className="h-10 w-auto" />
+        <div className="flex items-center justify-between border-b border-plum/10 px-6 py-4">
+          <img src={LOGO} alt="Hijab Collections" className="h-18 w-auto object-contain sm:h-20" />
           <button onClick={() => setMobileOpen(false)} className="grid h-11 w-11 place-items-center rounded-full bg-blush text-plum" aria-label="Close menu">
             <X size={20} />
           </button>
@@ -222,7 +222,7 @@ function DesktopNavItem({
   onNavigate: () => void;
 }) {
   const hasMenu = !!item.items;
-  const linkClass = `relative inline-flex items-center gap-1 py-2 text-[13px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
+  const linkClass = `relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[12px] font-medium uppercase tracking-[0.11em] transition-colors duration-300 xl:text-[13px] xl:tracking-[0.14em] ${
     open ? "text-mauve" : "text-plum hover:text-mauve"
   } after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-mauve after:transition-transform after:duration-500 hover:after:scale-x-100 ${open ? "after:scale-x-100" : ""}`;
 
