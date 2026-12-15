@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* Hijab Collections brand palette (sampled from hijabcollections.in) */
+@theme {
+  --color-plum: #38032c;
+  --color-mauve: #854e6b;
+  --color-blush: #f7e9ee;
+  --color-ink: #171717;
+  --color-mist: #fdf8fa;
+
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", "Inter", system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- Scroll reveals ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 1s var(--ease-luxe),
+    transform 1s var(--ease-luxe);
+  transition-delay: var(--d, 0s);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.img-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.4s cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+.img-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Hero slider transitions & continuous motion ---------- */
+@keyframes hero-enter-curtain {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes hero-enter-blur {
+  from { opacity: 0; filter: blur(14px); transform: scale(1.08); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+@keyframes hero-enter-iris {
+  from { clip-path: circle(0% at 72% 45%); opacity: 0.75; }
+  to { clip-path: circle(150% at 72% 45%); opacity: 1; }
+}
+@keyframes hero-enter-glide {
+  from { clip-path: inset(100% 0 0 0); transform: scale(1.08); }
+  to { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+
+.hero-enter-curtain {
+  animation: hero-enter-curtain 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-enter-blur {
+  animation: hero-enter-blur 1.25s var(--ease-luxe) both;
+}
+.hero-enter-iris {
+  animation: hero-enter-iris 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-enter-glide {
+  animation: hero-enter-glide 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-motion-zoom-in {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+@keyframes hero-motion-pan-left {
+  from { transform: scale(1.09) translate3d(2.5%, 0, 0); }
+  to { transform: scale(1.09) translate3d(-2.5%, 0, 0); }
+}
+@keyframes hero-motion-zoom-out {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes hero-motion-diagonal {
+  from { transform: scale(1.09) translate3d(-2%, 2%, 0); }
+  to { transform: scale(1.09) translate3d(2%, -2%, 0); }
+}
+
+.hero-motion-zoom-in {
+  transform-origin: 70% 25%;
+  animation: hero-motion-zoom-in 9s ease-out forwards;
+}
+.hero-motion-pan-left {
+  animation: hero-motion-pan-left 9s ease-in-out forwards;
+}
+.hero-motion-zoom-out {
+  transform-origin: 72% 20%;
+  animation: hero-motion-zoom-out 9s ease-out forwards;
+}
+.hero-motion-diagonal {
+  animation: hero-motion-diagonal 9s ease-in-out forwards;
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-progress-bar {
+  transform-origin: left;
+  animation: hero-progress 6.5s linear forwards;
+}
+
+/* ---------- Marquee (best sellers / accessories) ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+.marquee-track:hover,
+.marquee-paused:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Ripple ---------- */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  opacity: 1;
+  pointer-events: none;
+  animation: ripple 0.7s ease-out forwards;
+  z-index: -1;
+}
+@keyframes ripple {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Mega menu ---------- */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.mega-in {
+  animation: menu-in 0.45s var(--ease-luxe) both;
+}
+
+/* ---------- Cards ---------- */
+.lift {
+  transition:
+    transform 0.6s var(--ease-luxe),
+    box-shadow 0.6s var(--ease-luxe);
+}
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 50px -22px rgba(56, 3, 44, 0.35);
+}
+
+.zoom-wrap {
+  overflow: hidden;
+}
+.zoom-img {
+  transition: transform 1.2s var(--ease-luxe);
+}
+.group:hover .zoom-img,
+.zoom-wrap:hover .zoom-img {
+  transform: scale(1.07);
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(133, 78, 107, 0.45), transparent);
+  height: 1px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .img-reveal {
+    clip-path: none;
+  }
+}
